@@ -1,0 +1,13 @@
+--------------------------- Запустить:
+
+docker build -t lab4 .
+docker run -it lab4
+
+strace -f -o trace1.log ./prog1/prog1
+
+strace -f -o trace2.log env LD_LIBRARY_PATH=./lib ./prog2/prog2
+
+--------------------------- Посмотреть trace:
+
+grep -E "(openat|mmap|dlopen|dlsym|dlclose|read|write|clone)" trace1.log
+grep -E "(openat|mmap|dlopen|dlsym|dlclose|read|write|clone)" trace2.log
